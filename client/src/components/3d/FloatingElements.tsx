@@ -98,8 +98,6 @@ export default function FloatingElements({ currentSection }: FloatingElementsPro
             color={currentTheme.color}
             anchorX="center"
             anchorY="middle"
-            transparent
-            opacity={0.4}
           >
             Welcome
           </Text>
