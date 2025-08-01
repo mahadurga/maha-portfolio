@@ -12,7 +12,7 @@ export default function DroppingText({ text, className = "", delay = 0 }: Droppi
   const words = useMemo(() => text.split(" "), [text]);
 
   return (
-    <div className={`overflow-hidden ${className}`}>
+    <div className={`overflow-visible ${className}`}>
       {words.map((word, wordIndex) => (
         <motion.span
           key={wordIndex}
