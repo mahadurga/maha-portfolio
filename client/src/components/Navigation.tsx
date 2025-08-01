@@ -1,5 +1,8 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { Canvas } from "@react-three/fiber";
+import { Suspense } from "react";
+import Icon3D from "./3d/Icon3D";
 
 interface NavigationProps {
   currentSection: number;
@@ -7,14 +10,14 @@ interface NavigationProps {
 }
 
 const navItems = [
-  { name: "Home", icon: "🏠" },
-  { name: "About", icon: "👤" },
-  { name: "Education", icon: "🎓" },
-  { name: "Skills", icon: "🛠" },
-  { name: "Projects", icon: "💼" },
-  { name: "Certifications", icon: "📜" },
-  { name: "Achievements", icon: "🏆" },
-  { name: "Contact", icon: "📩" }
+  { name: "Home", icon: "home" as const },
+  { name: "About", icon: "about" as const },
+  { name: "Education", icon: "education" as const },
+  { name: "Skills", icon: "skills" as const },
+  { name: "Projects", icon: "projects" as const },
+  { name: "Certifications", icon: "certifications" as const },
+  { name: "Achievements", icon: "achievements" as const },
+  { name: "Contact", icon: "contact" as const }
 ];
 
 export default function Navigation({ currentSection, setCurrentSection }: NavigationProps) {
@@ -51,16 +54,19 @@ export default function Navigation({ currentSection, setCurrentSection }: Naviga
               }}
               whileTap={{ scale: 0.95 }}
             >
-              <motion.span
-                className="text-lg"
-                animate={{
-                  rotateY: currentSection === index ? [0, 360] : 0,
-                  scale: currentSection === index ? [1, 1.2, 1] : 1
-                }}
-                transition={{ duration: 0.6 }}
-              >
-                {item.icon}
-              </motion.span>
+              <div className="w-8 h-8 relative">
+                <Canvas camera={{ position: [0, 0, 3], fov: 50 }}>
+                  <Suspense fallback={null}>
+                    <ambientLight intensity={0.6} />
+                    <pointLight position={[2, 2, 2]} intensity={0.8} />
+                    <Icon3D 
+                      type={item.icon} 
+                      scale={currentSection === index ? 1.2 : 1}
+                      animated={currentSection === index}
+                    />
+                  </Suspense>
+                </Canvas>
+              </div>
               
               <motion.span
                 className={`text-sm font-medium transition-all duration-300 ${

@@ -1,18 +1,19 @@
 import { motion } from "framer-motion";
 import DroppingText from "../3d/DroppingText";
+import SectionIcon from "../3d/SectionIcon";
 
 const contactData = [
   {
     type: "Email",
     value: "durgamaha17@gmail.com",
-    icon: "📧",
+    icon: "contact" as const,
     link: "mailto:durgamaha17@gmail.com",
     color: "from-red-400 to-pink-500"
   },
   {
     type: "LinkedIn",
     value: "www.linkedin.com/in/mahadurga-p-5bb258258",
-    icon: "💼",
+    icon: "contact" as const,
     link: "https://www.linkedin.com/in/mahadurga-p-5bb258258",
     color: "from-blue-400 to-blue-600"
   }
@@ -84,14 +85,14 @@ export default function Contact() {
             <div className="relative z-10">
               {/* Icon */}
               <motion.div
-                className="text-5xl mb-4"
+                className="mb-4 flex justify-center"
                 whileHover={{
                   rotate: [0, -10, 10, 0],
                   scale: [1, 1.2, 1],
                   transition: { duration: 0.6 }
                 }}
               >
-                {contact.icon}
+                <SectionIcon type={contact.icon} size="lg" />
               </motion.div>
 
               {/* Type */}

@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import DroppingText from "../3d/DroppingText";
+import SectionIcon from "../3d/SectionIcon";
 
 const educationData = [
   {
@@ -7,21 +8,21 @@ const educationData = [
     institution: "Panimalar Engineering College, Chennai City Campus",
     period: "2022–2026",
     grade: "CGPA: 9.006",
-    icon: "🎓"
+    icon: "education" as const
   },
   {
     title: "Senior Secondary (XII)",
     institution: "King's Matriculation Hr. Sec. School",
     period: "2022",
     grade: "83.6%",
-    icon: "📚"
+    icon: "education" as const
   },
   {
     title: "Secondary School (X)",
     institution: "King's Matriculation Hr. Sec. School",
     period: "2020",
     grade: "81.4%",
-    icon: "📖"
+    icon: "education" as const
   }
 ];
 
@@ -63,14 +64,13 @@ export default function Education() {
           >
             <div className="flex items-start space-x-4">
               <motion.div
-                className="text-3xl"
                 whileHover={{
                   rotate: [0, -10, 10, 0],
                   scale: [1, 1.2, 1],
                   transition: { duration: 0.5 }
                 }}
               >
-                {edu.icon}
+                <SectionIcon type={edu.icon} size="md" />
               </motion.div>
               
               <div className="flex-1">

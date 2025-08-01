@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import DroppingText from "../3d/DroppingText";
+import SectionIcon from "../3d/SectionIcon";
 
 const certificationsData = [
   {
@@ -7,28 +8,28 @@ const certificationsData = [
     organization: "Nasscom",
     date: "Aug 2024",
     status: "Completed",
-    icon: "☕"
+    icon: "certifications" as const
   },
   {
     title: "OCI Generative AI",
     organization: "Oracle",
     date: "July 2024",
     status: "Completed",
-    icon: "🤖"
+    icon: "certifications" as const
   },
   {
     title: "Data Science for Beginners",
     organization: "Nasscom",
     date: "July 2024",
     status: "Completed",
-    icon: "📊"
+    icon: "certifications" as const
   },
   {
     title: "Programming in Java",
     organization: "NPTEL",
-    date: "In Progress",
-    status: "In Progress",
-    icon: "🎯"
+    date: "Completed",
+    status: "Completed",
+    icon: "certifications" as const
   }
 ];
 
@@ -92,7 +93,7 @@ export default function Certifications() {
 
             {/* Icon */}
             <motion.div
-              className="text-5xl mb-4"
+              className="mb-4 flex justify-center"
               whileHover={{
                 rotate: [0, -15, 15, 0],
                 scale: [1, 1.2, 1],
@@ -102,7 +103,7 @@ export default function Certifications() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.15 + 0.2 }}
             >
-              {cert.icon}
+              <SectionIcon type={cert.icon} size="lg" />
             </motion.div>
 
             {/* Title */}

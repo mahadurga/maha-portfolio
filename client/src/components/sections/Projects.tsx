@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import DroppingText from "../3d/DroppingText";
+import SectionIcon from "../3d/SectionIcon";
 
 const projectsData = [
   {
@@ -7,21 +8,21 @@ const projectsData = [
     description: "Multilingual translator using NLP and parallel corpora.",
     metrics: "BLEU Score: 0.75",
     tech: ["Python", "NLP Libraries"],
-    icon: "🌐"
+    icon: "projects" as const
   },
   {
     title: "AI Cricket Commentary Generator",
     description: "Real-time cricket commentary generator.",
     metrics: "BLEU Score: 0.68",
     tech: ["Python", "Flask", "OpenCV", "YOLOv8"],
-    icon: "🏏"
+    icon: "projects" as const
   },
   {
     title: "Employee Management System",
     description: "Full CRUD system using Java Spring Boot.",
     metrics: "Complete Database Operations",
     tech: ["Java", "MySQL"],
-    icon: "👥"
+    icon: "projects" as const
   }
 ];
 
@@ -63,14 +64,14 @@ export default function Projects() {
           >
             {/* Project Icon */}
             <motion.div
-              className="text-4xl mb-4 text-center"
+              className="mb-4 flex justify-center"
               whileHover={{
                 rotate: [0, -10, 10, 0],
                 scale: [1, 1.2, 1],
                 transition: { duration: 0.6 }
               }}
             >
-              {project.icon}
+              <SectionIcon type={project.icon} size="lg" />
             </motion.div>
 
             {/* Project Title */}
