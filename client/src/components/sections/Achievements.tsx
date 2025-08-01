@@ -1,20 +1,19 @@
 import { motion } from "framer-motion";
 import DroppingText from "../3d/DroppingText";
-import SectionIcon from "../3d/SectionIcon";
 
 const achievementsData = [
   {
     title: "Runner-up – Naan Mudhalvan Hackathon",
     organization: "Guvi & HCL",
     description: "Secured second place in a competitive hackathon showcasing innovative technology solutions",
-    icon: "achievements" as const,
+    icon: "🥈",
     color: "from-silver-400 to-gray-500"
   },
   {
     title: "3rd Rank in Semester",
     organization: "Academic Excellence",
     description: "Achieved 3rd rank with GPA 9.21 and received ₹10,000 award for outstanding academic performance",
-    icon: "achievements" as const,
+    icon: "🏆",
     color: "from-yellow-400 to-orange-500"
   }
 ];
@@ -72,7 +71,7 @@ export default function Achievements() {
             <div className="relative z-10 flex items-start space-x-6">
               {/* Trophy/Medal Icon */}
               <motion.div
-                className="flex-shrink-0"
+                className="text-6xl flex-shrink-0"
                 whileHover={{
                   rotate: [0, -10, 10, 0],
                   scale: [1, 1.2, 1],
@@ -91,7 +90,7 @@ export default function Achievements() {
                   }
                 }}
               >
-                <SectionIcon type={achievement.icon} size="lg" />
+                {achievement.icon}
               </motion.div>
 
               <div className="flex-1">
