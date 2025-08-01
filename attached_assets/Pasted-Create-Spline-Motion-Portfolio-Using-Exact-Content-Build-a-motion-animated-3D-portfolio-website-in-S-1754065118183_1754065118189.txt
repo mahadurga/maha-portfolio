@@ -1,0 +1,90 @@
+Create Spline Motion Portfolio Using Exact Content
+Build a motion-animated 3D portfolio website in Spline using the exact following content and section order.
+The design should feel clean, modern, minimal, and interactive — with playful, physics-based dropping animations, smooth transitions, and responsive layout.
+
+✨ Animation Style:
+Use "dropping object" animations for headings, bullet points, icons, and paragraphs — simulate gravity with bounce easing.
+
+Transitions between sections should use fade-ins, slides, and slight depth motion (Z-axis).
+
+Hover interactions: Buttons, icons, and links should have subtle lift, color change, or tilt effects.
+
+On-scroll reveals or click-based transitions should be fluid and layered.
+
+Use scene states and triggers to organize and animate navigation between sections.
+
+🧱 Section Structure & Content:
+1. 🏠 Home
+Heading: Hi, I'm Mahadurga
+
+Subtext: I attend Panimalar Engineering College's Chennai City Campus as a CSE student.
+
+Button: Work with Me
+
+2. 👤 About
+To look for a position in a cutting-edge, competitive setting where I can push my limits and learn more about computer science — all the while contributing to the company's dynamism.
+Eager to expand my theoretical knowledge and collaborate on exciting projects in a growth-oriented environment.
+
+3. 🎓 Education
+B.E. Computer Science & Engineering
+Panimalar Engineering College, Chennai City Campus (2022–2026) — CGPA: 9.006
+
+Senior Secondary (XII) – King’s Matriculation Hr. Sec. School – 83.6%
+
+Secondary School (X) – King’s Matriculation Hr. Sec. School – 81.4%
+
+4. 🛠 Skills
+Languages: Java, SQL
+
+Relevant Coursework: DSA, OOP, DBMS
+
+Soft Skills: Problem Solving, Teamwork, Adaptability, Communication, Presentation, Self-learning
+
+5. 💼 Projects
+Automated Language Translation System
+
+Multilingual translator using NLP and parallel corpora.
+
+BLEU Score: 0.75 | Tech: Python, NLP Libraries
+
+AI Cricket Commentary Generator
+
+Real-time cricket commentary generator.
+
+BLEU Score: 0.68 | Tech: Python, Flask, OpenCV, YOLOv8
+
+Employee Management System
+
+Full CRUD system using Java Spring Boot.
+
+Tech: Java, MySQL
+
+6. 📜 Certifications
+Software Programmer – Java (Nasscom) – Aug 2024
+
+OCI Generative AI (Oracle) – July 2024
+
+Data Science for Beginners (Nasscom) – July 2024
+
+Programming in Java (NPTEL) – In Progress
+
+7. 🏆 Achievements
+Runner-up – Naan Mudhalvan Hackathon (Guvi & HCL)
+
+3rd Rank in Semester (₹10,000 award) – GPA 9.21
+
+8. 📩 Contact
+Email: durgamaha17@gmail.com
+
+LinkedIn: www.linkedin.com/in/mahadurga-p-5bb258258
+
+🔧 Technical Setup in Spline:
+Use separate scenes or layers for each section.
+
+Create a navigation bar with clickable triggers to scroll or jump between sections.
+
+Use States & Triggers to manage transitions (on scroll or click).
+
+Ensure mobile and desktop responsiveness.
+
+Export as a Spline embed or publish via Spline’s hosting.
