@@ -26,8 +26,8 @@ const certificationsData = [
   {
     title: "Programming in Java",
     organization: "NPTEL",
-    date: "In Progress",
-    status: "In Progress",
+    date: "Completed",
+    status: "Completed",
     icon: "🎯"
   }
 ];
