@@ -62,11 +62,13 @@ function App() {
             </Canvas>
           </div>
 
-          {/* Navigation */}
-          <Navigation 
-            currentSection={currentSection} 
-            setCurrentSection={setCurrentSection} 
-          />
+          {/* Navigation - Only show on home page */}
+          {currentSection === 0 && (
+            <Navigation 
+              currentSection={currentSection} 
+              setCurrentSection={setCurrentSection} 
+            />
+          )}
 
           {/* Portfolio Content */}
           <div className="relative z-10">

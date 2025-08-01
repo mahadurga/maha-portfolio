@@ -20,12 +20,9 @@ const navItems = [
 export default function Navigation({ currentSection, setCurrentSection }: NavigationProps) {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Only show navigation on home page (section 0)
-  if (currentSection !== 0) return null;
-
   return (
     <motion.nav
-      className="fixed top-6 left-1/2 transform -translate-x-1/2 z-30"
+      className="fixed top-8 left-1/2 -translate-x-1/2 z-30"
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
