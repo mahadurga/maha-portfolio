@@ -29,7 +29,7 @@ export default function Hero() {
         }}
         className="text-xl md:text-2xl text-gray-300 mb-12 max-w-4xl mx-auto leading-relaxed"
       >
-        I attend Panimalar Engineering College as a CSE student.
+        I attend Panimalar Engineering College Chennai City Campus as a CSE student.
       </motion.p>
 
       {/* CTA Button with Hover Physics */}

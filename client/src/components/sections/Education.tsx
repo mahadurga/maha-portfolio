@@ -4,7 +4,7 @@ import DroppingText from "../3d/DroppingText";
 const educationData = [
   {
     title: "B.E. Computer Science & Engineering",
-    institution: "Panimalar Engineering College",
+    institution: "Panimalar Engineering College, Chennai City Campus",
     period: "2022–2026",
     grade: "CGPA: 9.006",
     icon: "🎓"
