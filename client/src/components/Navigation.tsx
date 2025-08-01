@@ -22,7 +22,7 @@ export default function Navigation({ currentSection, setCurrentSection }: Naviga
 
   return (
     <motion.nav
-      className="fixed top-6 left-1/2 transform -translate-x-1/2 z-30"
+      className="fixed top-6 right-6 z-30"
       initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
