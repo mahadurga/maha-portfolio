@@ -71,28 +71,67 @@ export default function Hero() {
         </motion.button>
       </motion.div>
 
-      {/* Floating Particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(6)].map((_, i) => (
+      {/* Enhanced Floating Particles */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        {[...Array(12)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-2 h-2 bg-blue-400/20 rounded-full"
+            className={`absolute rounded-full ${
+              i % 4 === 0 ? "w-3 h-3 bg-blue-400/30" :
+              i % 4 === 1 ? "w-2 h-2 bg-purple-400/25" :
+              i % 4 === 2 ? "w-4 h-4 bg-cyan-400/20" :
+              "w-1 h-1 bg-pink-400/40"
+            }`}
             style={{
-              left: `${20 + i * 10}%`,
-              top: `${30 + (i % 2) * 20}%`,
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
             }}
             animate={{
-              y: [0, -20, 0],
-              opacity: [0.2, 0.8, 0.2],
-              scale: [1, 1.2, 1],
+              y: [0, -30 - i * 5, 0],
+              x: [0, Math.sin(i) * 20, 0],
+              opacity: [0.3, 0.9, 0.3],
+              scale: [1, 1.5, 1],
+              rotate: [0, 360, 0],
             }}
             transition={{
-              duration: 3 + i * 0.5,
+              duration: 4 + i * 0.7,
               repeat: Infinity,
-              delay: i * 0.8,
+              delay: i * 0.5,
               ease: "easeInOut"
             }}
           />
+        ))}
+        
+        {/* Floating geometric shapes */}
+        {[...Array(8)].map((_, i) => (
+          <motion.div
+            key={`shape-${i}`}
+            className="absolute"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+          >
+            <motion.div
+              className={`${
+                i % 3 === 0 ? "w-6 h-6 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full" :
+                i % 3 === 1 ? "w-4 h-4 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rotate-45" :
+                "w-5 h-5 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-sm rotate-12"
+              } border border-white/10`}
+              animate={{
+                y: [0, -40, 0],
+                rotate: [0, 180, 360],
+                scale: [1, 1.3, 1],
+                opacity: [0.2, 0.7, 0.2],
+              }}
+              transition={{
+                duration: 5 + i * 0.8,
+                repeat: Infinity,
+                delay: i * 0.6,
+                ease: "easeInOut"
+              }}
+            />
+          </motion.div>
         ))}
       </div>
     </div>

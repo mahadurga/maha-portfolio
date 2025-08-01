@@ -12,15 +12,15 @@ export default function Scene({ currentSection }: SceneProps) {
   const groupRef = useRef<THREE.Group>(null);
   const particlesRef = useRef<THREE.Points>(null);
 
-  // Create particle system
+  // Create enhanced particle system
   const particlesGeometry = useMemo(() => {
     const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(300 * 3);
+    const positions = new Float32Array(500 * 3);
     
-    for (let i = 0; i < 300; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 50;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 50;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 50;
+    for (let i = 0; i < 500; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 80;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 60;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 40;
     }
     
     geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -37,15 +37,17 @@ export default function Scene({ currentSection }: SceneProps) {
     });
   }, []);
 
-  // Animation loop
+  // Enhanced animation loop
   useFrame((state, delta) => {
     if (groupRef.current) {
       groupRef.current.rotation.y += delta * 0.1;
+      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.3) * 0.5;
     }
     
     if (particlesRef.current) {
-      particlesRef.current.rotation.x += delta * 0.05;
-      particlesRef.current.rotation.y += delta * 0.03;
+      particlesRef.current.rotation.x += delta * 0.08;
+      particlesRef.current.rotation.y += delta * 0.05;
+      particlesRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.2) * 2;
     }
   });
 
@@ -124,6 +126,57 @@ export default function Scene({ currentSection }: SceneProps) {
               color={currentColor} 
               transparent 
               opacity={0.2} 
+              wireframe 
+            />
+          </mesh>
+        </Float>
+
+        {/* Additional floating objects */}
+        <Float speed={4} rotationIntensity={0.6} floatIntensity={1.2}>
+          <mesh position={[-12, 2, -6]} rotation={[0.5, 0.5, 0]}>
+            <dodecahedronGeometry args={[1.2]} />
+            <meshStandardMaterial 
+              color={currentColor} 
+              transparent 
+              opacity={0.3} 
+              emissive={currentColor}
+              emissiveIntensity={0.2}
+            />
+          </mesh>
+        </Float>
+
+        <Float speed={2.5} rotationIntensity={0.4} floatIntensity={0.9}>
+          <mesh position={[12, -3, -4]} rotation={[0, 1, 0.5]}>
+            <icosahedronGeometry args={[0.8]} />
+            <meshStandardMaterial 
+              color={currentColor} 
+              transparent 
+              opacity={0.4} 
+              wireframe 
+            />
+          </mesh>
+        </Float>
+
+        <Float speed={1.8} rotationIntensity={0.7} floatIntensity={0.6}>
+          <mesh position={[-6, -4, -2]} rotation={[0.8, 0, 0.3]}>
+            <tetrahedronGeometry args={[1.5]} />
+            <meshStandardMaterial 
+              color={currentColor} 
+              transparent 
+              opacity={0.25} 
+              emissive={currentColor}
+              emissiveIntensity={0.15}
+            />
+          </mesh>
+        </Float>
+
+        <Float speed={3.5} rotationIntensity={0.8} floatIntensity={1.1}>
+          <mesh position={[6, 6, -5]} rotation={[0.3, 0.8, 0]}>
+            <cylinderGeometry args={[0.5, 1, 2, 8]} />
+            <meshStandardMaterial 
+              color={currentColor} 
+              transparent 
+              opacity={0.35} 
               wireframe 
             />
           </mesh>

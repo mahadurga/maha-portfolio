@@ -42,27 +42,61 @@ export default function About() {
         ))}
       </motion.div>
 
-      {/* Animated Background Elements */}
+      {/* Enhanced Animated Background Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(4)].map((_, i) => (
+        {[...Array(8)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-20 h-20 border border-purple-500/10 rounded-full"
+            className={`absolute ${
+              i % 4 === 0 ? "w-16 h-16 border-2 border-purple-400/15 rounded-full" :
+              i % 4 === 1 ? "w-12 h-12 border border-blue-400/10 rounded-lg rotate-45" :
+              i % 4 === 2 ? "w-20 h-20 border border-cyan-400/8 rounded-full" :
+              "w-8 h-8 border-2 border-pink-400/20 rounded-sm"
+            }`}
             style={{
-              left: `${10 + i * 20}%`,
-              top: `${20 + (i % 2) * 40}%`,
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
             }}
             animate={{
               rotate: [0, 360],
+              scale: [1, 1.2, 1],
+              opacity: [0.1, 0.4, 0.1],
+              x: [0, Math.sin(i) * 30, 0],
+              y: [0, Math.cos(i) * 20, 0],
+            }}
+            transition={{
+              duration: 6 + i * 1.5,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.5
+            }}
+          />
+        ))}
+        
+        {/* Floating text elements */}
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={`text-${i}`}
+            className="absolute text-purple-300/10 text-6xl font-bold select-none"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              transform: `rotate(${Math.random() * 45 - 22.5}deg)`,
+            }}
+            animate={{
+              opacity: [0.05, 0.15, 0.05],
               scale: [1, 1.1, 1],
-              opacity: [0.1, 0.3, 0.1],
+              rotate: [0, 10, 0],
             }}
             transition={{
               duration: 8 + i * 2,
               repeat: Infinity,
-              ease: "linear"
+              ease: "easeInOut",
+              delay: i * 1.2
             }}
-          />
+          >
+            {i % 3 === 0 ? "◯" : i % 3 === 1 ? "△" : "◽"}
+          </motion.div>
         ))}
       </div>
     </div>

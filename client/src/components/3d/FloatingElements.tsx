@@ -10,28 +10,30 @@ interface FloatingElementsProps {
 export default function FloatingElements({ currentSection }: FloatingElementsProps) {
   const groupRef = useRef<THREE.Group>(null);
   
-  // Create floating geometric elements
+  // Create enhanced floating geometric elements
   const elements = useMemo(() => {
-    const count = 15;
+    const count = 25;
     const positions = [];
     const rotations = [];
     const scales = [];
+    const types = [];
     
     for (let i = 0; i < count; i++) {
       positions.push([
+        (Math.random() - 0.5) * 40,
         (Math.random() - 0.5) * 30,
-        (Math.random() - 0.5) * 20,
-        (Math.random() - 0.5) * 20
+        (Math.random() - 0.5) * 25
       ]);
       rotations.push([
         Math.random() * Math.PI,
         Math.random() * Math.PI,
         Math.random() * Math.PI
       ]);
-      scales.push(0.2 + Math.random() * 0.5);
+      scales.push(0.1 + Math.random() * 0.6);
+      types.push(Math.floor(Math.random() * 6)); // 6 different geometry types
     }
     
-    return { positions, rotations, scales };
+    return { positions, rotations, scales, types };
   }, []);
 
   // Section-based colors and themes
@@ -50,10 +52,15 @@ export default function FloatingElements({ currentSection }: FloatingElementsPro
 
   useFrame((state, delta) => {
     if (groupRef.current) {
-      groupRef.current.rotation.y += delta * 0.05;
+      groupRef.current.rotation.y += delta * 0.08;
+      groupRef.current.rotation.x += delta * 0.03;
       
-      // Add gentle bobbing motion
-      groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.2;
+      // Enhanced bobbing motion with multiple wave frequencies
+      groupRef.current.position.y = 
+        Math.sin(state.clock.elapsedTime * 0.5) * 0.3 +
+        Math.sin(state.clock.elapsedTime * 1.2) * 0.1;
+      
+      groupRef.current.position.x = Math.sin(state.clock.elapsedTime * 0.3) * 0.5;
     }
   });
 
@@ -62,28 +69,32 @@ export default function FloatingElements({ currentSection }: FloatingElementsPro
       {elements.positions.map((position, index) => (
         <Float
           key={index}
-          speed={1 + index * 0.1}
-          rotationIntensity={0.5 + index * 0.1}
-          floatIntensity={0.3 + index * 0.1}
+          speed={1.5 + index * 0.15}
+          rotationIntensity={0.6 + index * 0.1}
+          floatIntensity={0.4 + index * 0.15}
         >
           <mesh
             position={position as [number, number, number]}
             rotation={elements.rotations[index] as [number, number, number]}
             scale={elements.scales[index]}
           >
-            {/* Vary geometry types */}
-            {index % 4 === 0 && <boxGeometry args={[1, 1, 1]} />}
-            {index % 4 === 1 && <sphereGeometry args={[0.8, 8, 8]} />}
-            {index % 4 === 2 && <octahedronGeometry args={[0.9]} />}
-            {index % 4 === 3 && <tetrahedronGeometry args={[1.1]} />}
+            {/* Enhanced geometry variety */}
+            {elements.types[index] === 0 && <boxGeometry args={[1, 1, 1]} />}
+            {elements.types[index] === 1 && <sphereGeometry args={[0.8, 12, 12]} />}
+            {elements.types[index] === 2 && <octahedronGeometry args={[0.9]} />}
+            {elements.types[index] === 3 && <tetrahedronGeometry args={[1.1]} />}
+            {elements.types[index] === 4 && <dodecahedronGeometry args={[0.7]} />}
+            {elements.types[index] === 5 && <icosahedronGeometry args={[0.8]} />}
             
             <meshStandardMaterial
               color={currentTheme.color}
               emissive={currentTheme.emissive}
-              emissiveIntensity={0.1}
+              emissiveIntensity={0.15 + (index % 3) * 0.05}
               transparent
-              opacity={0.3 + (index % 3) * 0.1}
-              wireframe={index % 2 === 0}
+              opacity={0.25 + (index % 4) * 0.1}
+              wireframe={index % 3 === 0}
+              roughness={0.3}
+              metalness={0.2}
             />
           </mesh>
         </Float>

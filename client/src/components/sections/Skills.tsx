@@ -100,29 +100,68 @@ export default function Skills() {
         />
       </div>
 
-      {/* Floating skill elements */}
+      {/* Enhanced Floating skill elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(8)].map((_, i) => (
+        {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute w-3 h-3 bg-gradient-to-r from-blue-400/20 to-purple-400/20 rounded-full"
+            className={`absolute ${
+              i % 5 === 0 ? "w-6 h-6 bg-gradient-to-r from-blue-500/25 to-cyan-500/25 rounded-full" :
+              i % 5 === 1 ? "w-4 h-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-lg rotate-45" :
+              i % 5 === 2 ? "w-8 h-8 border border-green-400/15 rounded-full" :
+              i % 5 === 3 ? "w-3 h-3 bg-gradient-to-r from-yellow-500/30 to-orange-500/30 rounded-sm" :
+              "w-10 h-10 border-2 border-cyan-400/10 rounded-full"
+            }`}
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
             }}
             animate={{
-              y: [0, -30, 0],
-              x: [0, 15, 0],
-              opacity: [0.2, 0.8, 0.2],
-              scale: [1, 1.5, 1],
+              y: [0, -40 - i * 2, 0],
+              x: [0, Math.sin(i) * 30, 0],
+              rotate: [0, 360, 0],
+              scale: [1, 1.6, 1],
+              opacity: [0.2, 0.7, 0.2],
             }}
             transition={{
-              duration: 4 + i * 0.5,
+              duration: 5 + i * 0.7,
               repeat: Infinity,
-              delay: i * 0.8,
+              delay: i * 0.6,
               ease: "easeInOut"
             }}
           />
+        ))}
+        
+        {/* Code symbols floating around */}
+        {[...Array(10)].map((_, i) => (
+          <motion.div
+            key={`symbol-${i}`}
+            className="absolute text-blue-300/15 text-3xl font-mono select-none"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              transform: `rotate(${Math.random() * 45 - 22.5}deg)`,
+            }}
+            animate={{
+              opacity: [0.1, 0.4, 0.1],
+              scale: [1, 1.3, 1],
+              rotate: [0, 20, 0],
+              y: [0, -25, 0],
+              x: [0, Math.sin(i) * 15, 0],
+            }}
+            transition={{
+              duration: 7 + i * 1.2,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.8
+            }}
+          >
+            {i % 6 === 0 ? "{}" : 
+             i % 6 === 1 ? "</>" : 
+             i % 6 === 2 ? "[]" : 
+             i % 6 === 3 ? "()" :
+             i % 6 === 4 ? "★" : "◆"}
+          </motion.div>
         ))}
       </div>
     </div>

@@ -161,30 +161,71 @@ export default function Contact() {
         </motion.button>
       </motion.div>
 
-      {/* Floating Hearts */}
+      {/* Enhanced Floating Contact Elements */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(8)].map((_, i) => (
+        {[...Array(15)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute text-pink-400/20 text-2xl"
+            className={`absolute ${
+              i % 5 === 0 ? "w-5 h-5 bg-gradient-to-r from-pink-500/25 to-rose-500/25 rounded-full" :
+              i % 5 === 1 ? "w-7 h-7 border border-purple-400/20 rounded-lg rotate-45" :
+              i % 5 === 2 ? "w-4 h-4 bg-gradient-to-r from-blue-500/30 to-cyan-500/30 rounded-full" :
+              i % 5 === 3 ? "w-6 h-6 border-2 border-pink-400/15 rounded-sm" :
+              "w-8 h-8 bg-gradient-to-r from-purple-500/20 to-blue-500/20 rounded-full"
+            }`}
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
             }}
             animate={{
-              y: [0, -30, 0],
-              rotate: [0, 360, 0],
-              opacity: [0.2, 0.6, 0.2],
-              scale: [1, 1.2, 1],
+              y: [0, -45 - i * 2, 0],
+              x: [0, Math.sin(i) * 35, 0],
+              rotate: [0, 180, 360],
+              scale: [1, 1.5, 1],
+              opacity: [0.2, 0.8, 0.2],
             }}
             transition={{
-              duration: 4 + i * 0.5,
+              duration: 5 + i * 0.8,
               repeat: Infinity,
-              delay: i * 0.8,
+              delay: i * 0.6,
               ease: "easeInOut"
             }}
+          />
+        ))}
+        
+        {/* Communication-themed floating icons */}
+        {[...Array(10)].map((_, i) => (
+          <motion.div
+            key={`comm-${i}`}
+            className="absolute text-pink-300/25 text-3xl select-none"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              transform: `rotate(${Math.random() * 40 - 20}deg)`,
+            }}
+            animate={{
+              opacity: [0.15, 0.5, 0.15],
+              scale: [1, 1.4, 1],
+              rotate: [0, 30, 0],
+              y: [0, -25, 0],
+              x: [0, Math.cos(i) * 20, 0],
+            }}
+            transition={{
+              duration: 7 + i * 1.3,
+              repeat: Infinity,
+              ease: "easeInOut",
+              delay: i * 0.9
+            }}
           >
-            💖
+            {i % 10 === 0 ? "💌" : 
+             i % 10 === 1 ? "📱" : 
+             i % 10 === 2 ? "✉️" : 
+             i % 10 === 3 ? "💬" :
+             i % 10 === 4 ? "🤝" : 
+             i % 10 === 5 ? "💫" :
+             i % 10 === 6 ? "🌟" :
+             i % 10 === 7 ? "💖" :
+             i % 10 === 8 ? "📩" : "🔗"}
           </motion.div>
         ))}
       </div>
