@@ -18,7 +18,7 @@ export default function About() {
         viewport={{ once: false, amount: 0.3 }}
       >
         {[
-          "To look for a position in a cutting-edge, competitive setting where I can push my limits and learn more about computer science — all the while contributing to the company's dynamism.",
+          "To look for a position in a cutting-edge, competitive setting where I can push my limits and learn more about computer science all the while contributing to the company's dynamism.",
           "Eager to expand my theoretical knowledge and collaborate on exciting projects in a growth-oriented environment."
         ].map((text, index) => (
           <motion.p
